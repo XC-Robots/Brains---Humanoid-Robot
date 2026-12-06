@@ -1,3 +1,6 @@
+<img width="751" height="652" alt="BrainsRender3" src="https://github.com/user-attachments/assets/4c42e393-1334-47d6-b33e-5ede508a977f" />
+<img width="640" height="659" alt="BrainsRearRender" src="https://github.com/user-attachments/assets/f0f651d9-3ac7-4d2d-9c40-d9c3d7a38ecb" />
+
 Brains
 -
 
@@ -15,6 +18,7 @@ This project was designed largely to mimic the proportions and style of its movi
 Electronics Explanation
 -
 The electronics are a combination of parts I had lying around and other components to tie it together. Brains has an AI camera paired with a Raspberry Pi Zero 2W for vision and image processing, a GY- BNO085 for orientation, and an ESP32 P4 as the main logic board. The head and legs use SG90 and MG995R servos, respectively. The legs, however, are much more crucial to walking and movement and use LX-224 Serial Bus Servos.
+<img width="1020" height="586" alt="Electronics" src="https://github.com/user-attachments/assets/5ac7c95a-238e-46db-8955-d910143e3900" />
 
 Wiring Diagram
 -
