@@ -1,4 +1,0 @@
-
-$ git lfs track "*.step"
-$ git add .gitattributes
-$ git commit -m "track *.step files using Git LFS"
