@@ -1,0 +1,504 @@
+{
+  "version": 1,
+  "source": "Brains.glb",
+  "units": "mm",
+  "description": "Inferred rig. Limits are provisional, not hardware calibration.",
+  "baseParts": [
+    5,
+    10,
+    48,
+    56,
+    86,
+    87,
+    92,
+    100
+  ],
+  "fixedOverrides": {
+    "waist": [
+      14,
+      16,
+      29,
+      31
+    ]
+  },
+  "joints": [
+    {
+      "id": "waist",
+      "label": "Waist swivel",
+      "parent": null,
+      "pivot": [
+        0.03,
+        191.8,
+        -30.3
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "min": -24,
+      "max": 24,
+      "parts": [
+        50,
+        52,
+        59,
+        61,
+        77,
+        78,
+        80,
+        71,
+        82,
+        94,
+        42,
+        14,
+        16,
+        29,
+        31
+      ],
+      "note": "MG996R horn axis. Battery pack, pelvis and legs stay on the base. Limits shortened by neutral-pose collision sweep; review before using on hardware."
+    },
+    {
+      "id": "head_yaw",
+      "label": "Head turn",
+      "parent": "waist",
+      "pivot": [
+        0,
+        312.55,
+        -10.65
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "min": -28,
+      "max": 13,
+      "parts": [
+        95,
+        45,
+        47
+      ],
+      "note": "Vertical SG90 horn. HeadTurn and pitch horn move with yaw. Limits shortened by neutral-pose collision sweep; review before using on hardware."
+    },
+    {
+      "id": "head_pitch",
+      "label": "Head nod",
+      "parent": "head_yaw",
+      "pivot": [
+        0,
+        338.943,
+        -19.207
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "min": -20,
+      "max": 5,
+      "parts": [
+        43,
+        44,
+        54,
+        57,
+        81,
+        96,
+        99
+      ],
+      "note": "Pitch servo body moves with head; its horn is fixed to HeadTurn. Limits shortened by neutral-pose collision sweep; review before using on hardware."
+    },
+    {
+      "id": "jaw",
+      "label": "Jaw open",
+      "parent": "head_pitch",
+      "pivot": [
+        0,
+        326.843,
+        -8.067
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "min": 0,
+      "max": 25,
+      "parts": [
+        46,
+        98
+      ],
+      "note": "Coaxial jaw holes and SG90 horn. Positive opens downward."
+    },
+    {
+      "id": "left_shoulder_yaw",
+      "label": "Left shoulder turn",
+      "parent": "waist",
+      "pivot": [
+        88.53,
+        318.85,
+        -38.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "min": -16,
+      "max": 44,
+      "parts": [
+        27,
+        73,
+        32,
+        76
+      ],
+      "note": "Vertical shaft: shoulder servo case and upper-arm cradle rotate beneath fixed shoulder horn. Limits shortened by neutral-pose collision sweep; review before using on hardware."
+    },
+    {
+      "id": "left_shoulder_pitch",
+      "label": "Left shoulder lift",
+      "parent": "left_shoulder_yaw",
+      "pivot": [
+        109.48,
+        303.364,
+        -18.903
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "min": -95,
+      "max": 12,
+      "parts": [
+        34,
+        36,
+        93,
+        37,
+        70
+      ],
+      "note": "Horizontal shoulder horn/bushing axis. Negative raises arm forward. Limits shortened by neutral-pose collision sweep; review before using on hardware."
+    },
+    {
+      "id": "left_elbow",
+      "label": "Left elbow",
+      "parent": "left_shoulder_pitch",
+      "pivot": [
+        109.48,
+        208.364,
+        -18.903
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "min": -110,
+      "max": 5,
+      "parts": [
+        39,
+        41,
+        85,
+        72
+      ],
+      "note": "Elbow horn/bushing axis. Hand and lower-arm decoration follow elbow."
+    },
+    {
+      "id": "right_shoulder_yaw",
+      "label": "Right shoulder turn",
+      "parent": "waist",
+      "pivot": [
+        -88.53,
+        318.85,
+        -38.5
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "min": -44,
+      "max": 16,
+      "parts": [
+        11,
+        88,
+        17,
+        83
+      ],
+      "note": "Vertical shaft: shoulder servo case and upper-arm cradle rotate beneath fixed shoulder horn. Limits shortened by neutral-pose collision sweep; review before using on hardware."
+    },
+    {
+      "id": "right_shoulder_pitch",
+      "label": "Right shoulder lift",
+      "parent": "right_shoulder_yaw",
+      "pivot": [
+        -109.48,
+        303.364,
+        -18.903
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "min": -95,
+      "max": 12,
+      "parts": [
+        19,
+        21,
+        89,
+        22,
+        60
+      ],
+      "note": "Horizontal shoulder horn/bushing axis. Negative raises arm forward. Limits shortened by neutral-pose collision sweep; review before using on hardware."
+    },
+    {
+      "id": "right_elbow",
+      "label": "Right elbow",
+      "parent": "right_shoulder_pitch",
+      "pivot": [
+        -109.48,
+        208.364,
+        -18.903
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "min": -110,
+      "max": 5,
+      "parts": [
+        24,
+        26,
+        97,
+        84
+      ],
+      "note": "Elbow horn/bushing axis. Hand and lower-arm decoration follow elbow."
+    },
+    {
+      "id": "left_hip_roll",
+      "label": "Left hip roll",
+      "parent": null,
+      "pivot": [
+        57.75,
+        170.046,
+        -29.324
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "min": -11,
+      "max": 15,
+      "parts": [
+        91,
+        4,
+        69
+      ],
+      "note": "Coaxial 3 mm hip mounting holes; top servo stays in pelvis. Limits shortened by neutral-pose collision sweep; review before using on hardware."
+    },
+    {
+      "id": "left_hip_pitch",
+      "label": "Left hip pitch",
+      "parent": "left_hip_roll",
+      "pivot": [
+        49.25,
+        135.046,
+        -41.25
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "min": -35,
+      "max": 40,
+      "parts": [
+        62,
+        3,
+        75
+      ],
+      "note": "Thigh mounting-hole axis. Negative swings leg forward. Limits shortened by neutral-pose collision sweep; review before using on hardware. Knee decoration is fixed to the thigh."
+    },
+    {
+      "id": "left_knee",
+      "label": "Left knee",
+      "parent": "left_hip_pitch",
+      "pivot": [
+        49.25,
+        90.046,
+        -41.25
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "min": -5,
+      "max": 85,
+      "parts": [
+        53,
+        2
+      ],
+      "note": "Knee mounting-hole axis. Positive bends lower leg backward."
+    },
+    {
+      "id": "left_ankle_pitch",
+      "label": "Left ankle pitch",
+      "parent": "left_knee",
+      "pivot": [
+        49.05,
+        45.046,
+        -41.25
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "min": -25,
+      "max": 30,
+      "parts": [
+        67,
+        1
+      ],
+      "note": "Ankle bracket mounting-hole axis. Limits shortened by neutral-pose collision sweep; review before using on hardware."
+    },
+    {
+      "id": "left_ankle_roll",
+      "label": "Left ankle roll",
+      "parent": "left_ankle_pitch",
+      "pivot": [
+        57.75,
+        10.046,
+        -29.324
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "min": -15,
+      "max": 15,
+      "parts": [
+        90,
+        74
+      ],
+      "note": "Foot mounting-hole axis. Foot decoration is rigid to foot."
+    },
+    {
+      "id": "right_hip_roll",
+      "label": "Right hip roll",
+      "parent": null,
+      "pivot": [
+        -57.75,
+        170.046,
+        -29.324
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "min": -15,
+      "max": 11,
+      "parts": [
+        66,
+        9,
+        55
+      ],
+      "note": "Coaxial 3 mm hip mounting holes; top servo stays in pelvis. Limits shortened by neutral-pose collision sweep; review before using on hardware."
+    },
+    {
+      "id": "right_hip_pitch",
+      "label": "Right hip pitch",
+      "parent": "right_hip_roll",
+      "pivot": [
+        -49.25,
+        135.046,
+        -41.25
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "min": -35,
+      "max": 40,
+      "parts": [
+        65,
+        8,
+        79
+      ],
+      "note": "Thigh mounting-hole axis. Negative swings leg forward. Limits shortened by neutral-pose collision sweep; review before using on hardware. Knee decoration is fixed to the thigh."
+    },
+    {
+      "id": "right_knee",
+      "label": "Right knee",
+      "parent": "right_hip_pitch",
+      "pivot": [
+        -49.25,
+        90.046,
+        -41.25
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "min": -5,
+      "max": 85,
+      "parts": [
+        64,
+        7
+      ],
+      "note": "Knee mounting-hole axis. Positive bends lower leg backward."
+    },
+    {
+      "id": "right_ankle_pitch",
+      "label": "Right ankle pitch",
+      "parent": "right_knee",
+      "pivot": [
+        -49.05,
+        45.046,
+        -41.25
+      ],
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "min": -25,
+      "max": 30,
+      "parts": [
+        68,
+        6
+      ],
+      "note": "Ankle bracket mounting-hole axis. Limits shortened by neutral-pose collision sweep; review before using on hardware."
+    },
+    {
+      "id": "right_ankle_roll",
+      "label": "Right ankle roll",
+      "parent": "right_ankle_pitch",
+      "pivot": [
+        -57.75,
+        10.046,
+        -29.324
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "min": -15,
+      "max": 15,
+      "parts": [
+        63,
+        58
+      ],
+      "note": "Foot mounting-hole axis. Foot decoration is rigid to foot."
+    }
+  ],
+  "partAttachmentRevision": 1
+}

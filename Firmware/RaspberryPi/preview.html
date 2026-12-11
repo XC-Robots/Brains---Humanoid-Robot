@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brains · Pi console</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c131b;color:#edf4fb;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1120px;margin:5vh auto;padding:0 24px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:12px 0 22px;border-bottom:1px solid #293847;margin-bottom:24px}
+strong{letter-spacing:.16em}header span{color:#85dce5;margin-left:10px}
+h1,h2,p{margin:0}h1{font-size:18px}h2{font-size:17px;font-weight:600}
+small,#link,.hint{color:#a6bbce;font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:20px}
+section{background:#15212d;border:1px solid #2a3d4f;border-radius:14px;padding:20px}
+.frame{aspect-ratio:4/3;position:relative;background:#091017;border:1px solid #293a4a;border-radius:8px;margin:18px 0;display:grid;place-items:center;overflow:hidden}
+.frame img{position:absolute;width:100%;height:100%;object-fit:contain}
+#personBox{position:absolute;border:2px solid #81e1e6;border-radius:5px;pointer-events:none;box-shadow:0 0 0 1px #08191e88}
+#personBox::after{content:"";position:absolute;left:50%;top:22%;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;background:#81e1e6;box-shadow:0 0 0 2px #0b2127}
+.tracking{margin-top:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.tracking label{margin:0}.tracking input{display:inline;width:auto;margin:0 6px 0 0}
+.tracking a{color:#81e1e6;font-size:14px}
+#empty{max-width:78%;text-align:center;color:#90a7ba}
+svg{display:block;margin:0 auto 16px;color:#60829a}
+label{display:block;color:#c2d0dd;margin-top:16px;font-size:14px}
+output{float:right;font-variant-numeric:tabular-nums;color:#88dbe5}
+button,select{border:1px solid #40566b;border-radius:7px;background:#203244;color:inherit;font:inherit;padding:9px 14px;cursor:pointer}
+button:hover{filter:brightness(1.2)}button:disabled{opacity:.45;cursor:default}
+select,input{display:block;width:100%;margin-top:6px;accent-color:#77dee7}
+.buttons{display:flex;gap:10px;margin-top:22px}
+#send{background:#81e1e6;border-color:#81e1e6;color:#0c2630;font-weight:650;flex:1}
+#stop{color:#ffb7a0}
+#reply{font:14px/1.6 Consolas,monospace;overflow-wrap:anywhere;margin-top:14px;color:#bce6ea}
+#reply.error{color:#ffb7a0}
+#link{font-family:Consolas,monospace;overflow-wrap:anywhere}
+footer{margin-top:20px;border-left:3px solid #448e9e;padding:4px 16px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}main{margin:10px auto;padding:0 12px}header{flex-wrap:wrap}}
+</style>
+<main>
+  <header><h1><strong>BRAINS</strong><span>/ Pi console</span></h1><small>Dry run · servo outputs disabled</small></header>
+  <div class="grid">
+    <section>
+      <div class="row"><h2>Camera</h2><small id="cameraState">Off</small></div>
+      <div class="frame">
+        <div id="empty">
+          <svg width="60" height="48" viewBox="0 0 60 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14q0-4 4-4h10l4-6h16l4 6h10q4 0 4 4v25q0 4-4 4H8q-4 0-4-4Z"/><circle cx="30" cy="26" r="11"/><circle cx="48" cy="17" r="1"/></svg>
+          <p id="hint">Start the preview once the camera is connected.</p>
+        </div>
+        <img id="feed" hidden alt="Live Pi camera preview">
+        <div id="personBox" hidden></div>
+      </div>
+      <div class="row"><small>640 × 480 · 12 fps target</small><button id="camera">Start preview</button></div>
+      <div class="tracking">
+        <label><input type="checkbox" id="people" checked>Detect people</label>
+        <a href="http://127.0.0.1:8765/?follow=1" target="_blank" rel="noopener">Open virtual Brains ↗</a>
+      </div>
+      <small id="trackingInfo">Start the preview to track a person.</small>
+    </section>
+    <section>
+      <div class="row"><h2>Expression</h2><small id="connected">Checking link…</small></div>
+      <form id="motionForm">
+        <label>Motion<select id="motion" required></select></label>
+        <label id="armRow" hidden>Arm<select id="arm"><option>right</option><option>left</option></select></label>
+        <label>Intensity<select id="level"><option value="1">1 · Subtle</option><option value="2" selected>2 · Expressive</option><option value="3">3 · Exaggerated</option></select></label>
+        <label>Variation <output id="variationOut"></output><input id="variation" type="range" min="0" max="100" value="35"></label>
+        <label>Tempo <output id="tempoOut"></output><input id="tempo" type="range" min="50" max="150" value="100"></label>
+        <label>Look bias <output id="gazeOut"></output><input id="gaze" type="range" min="-10" max="10" value="0"></label>
+        <div class="buttons"><button id="send" disabled>Send motion</button><button type="button" id="stop" disabled>Stop</button></div>
+      </form>
+    </section>
+  </div>
+  <footer><div id="link"></div><div id="reply" role="status">Waiting for the ESP32…</div></footer>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const num = id => Number(get(id).value);
+const show = (text,error=false) => {
+  get('reply').textContent=text;
+  get('reply').classList.toggle('error',error);
+};
+async function control(payload){
+  get('send').disabled=true;
+  try{
+    const response=await fetch('/control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const data=await response.json();
+    show(data.reply || data.error,!response.ok);
+  } catch { show('Connection lost. Check the SSH window.',true); }
+  finally { get('send').disabled=false; }
+}
+get('motion').onchange=()=>get('armRow').hidden=get('motion').value!=='wave';
+for(const id of ['variation','tempo','gaze']){
+  get(id).oninput=()=>get(id+'Out').textContent=num(id)+(id==='gaze'?'°':'%');
+  get(id).oninput();
+}
+get('motionForm').onsubmit=event=>{
+  event.preventDefault();
+  const payload={motion:get('motion').value,level:num('level'),variation:num('variation'),tempo:num('tempo'),gaze:num('gaze')};
+  if(payload.motion==='wave')payload.arm=get('arm').value;
+  control(payload);
+};
+get('stop').onclick=()=>control({command:'stop'});
+let preview=false,timer,session=0;
+function stopPreview(message){
+  clearInterval(timer);
+  session++;
+  get('people').disabled=false;
+  get('personBox').hidden=true;
+  get('trackingInfo').textContent='Select a mode before starting the preview.';
+  preview=false;
+  get('feed').hidden=true;
+  get('feed').removeAttribute('src');
+  get('empty').hidden=false;
+  get('hint').textContent=message;
+  get('cameraState').textContent='Off';
+  get('camera').textContent='Start preview';
+}
+async function cameraState(){
+  const current=session;
+  try{
+    const {camera,target,inference}=await (await fetch('/tracking')).json();
+    if(!preview || current!==session || camera==='Starting camera')return;
+    if(camera==='Live'){
+      get('feed').hidden=false;
+      get('empty').hidden=true;
+      get('cameraState').textContent='Live';
+      get('personBox').hidden=!target;
+      if(target){
+        Object.assign(get('personBox').style,{left:target.x*100+'%',top:target.y*100+'%',width:target.w*100+'%',height:target.h*100+'%'});
+        get('trackingInfo').textContent='Person · '+Math.round(target.score*100)+'% confidence';
+      }else get('trackingInfo').textContent=!get('people').checked?'Video only':inference?'Looking for a person…':'Waiting for model output…';
+    } else stopPreview(camera==='Off'?'Preview closed.':camera);
+  } catch { if(current===session)stopPreview('Connection lost. Check the SSH window.'); }
+  finally { if(current===session && preview)timer=setTimeout(cameraState,get('people').checked?150:1000); }
+}
+get('camera').onclick=()=>{
+  if(preview)return stopPreview('Preview stopped.');
+  preview=true;
+  session++;
+  get('people').disabled=true;
+  get('camera').textContent='Stop preview';
+  get('cameraState').textContent='Starting…';
+  get('hint').textContent='Waiting for the first frame…';
+  get('trackingInfo').textContent=get('people').checked?'Loading the IMX500 model. First start may take a few minutes.':'Video only';
+  get('feed').src=get('people').checked?'/stream?people=1':'/stream';
+  timer=setTimeout(cameraState,750);
+};
+fetch('/state').then(response=>response.json()).then(state=>{
+  for(const motion of state.motions)get('motion').add(new Option(motion[0].toUpperCase()+motion.slice(1),motion));
+  get('link').textContent=state.link;
+  const ready=state.link.startsWith('LINK ');
+  get('connected').textContent=ready?'ESP32 ready':'Offline';
+  get('stop').disabled=!ready;
+  if(ready)control({command:'status'});
+  else show('Check the UART connection, then restart the Pi console.',true);
+}).catch(()=>show('Unable to reach the Pi. Check the SSH window.',true));
+</script>
+</html>

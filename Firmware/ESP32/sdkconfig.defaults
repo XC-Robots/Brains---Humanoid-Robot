@@ -1,0 +1,5 @@
+CONFIG_IDF_TARGET="esp32p4"
+CONFIG_ESP32P4_SELECTS_REV_LESS_V3=n
+CONFIG_ESP32P4_REV_MIN_301=y
+# Floating-point diagnostics plus command parsing need more than the 3584-byte default.
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
