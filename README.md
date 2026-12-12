@@ -30,4 +30,4 @@ The electronics are a combination of parts I had lying around and other componen
 
 
 ### AI Disclosure:
-During this project, I used AI to assist in selecting parts and figuring out the wiring between components, as well as to write most of the firmware
+During this project, I used AI to assist in selecting parts and figuring out the wiring between components, as well as to write most of the firmware. AI also helped organize the Github files (didn't touch readme or journal) because I do not have much experience using Github
