@@ -1,5 +1,4 @@
-<img width="751" height="652" alt="BrainsRender3" src="https://github.com/user-attachments/assets/4c42e393-1334-47d6-b33e-5ede508a977f" />
-<img width="640" height="659" alt="BrainsRearRender" src="https://github.com/user-attachments/assets/f0f651d9-3ac7-4d2d-9c40-d9c3d7a38ecb" />
+<img width="1920" height="1080" alt="BRAINS" src="https://github.com/user-attachments/assets/f074d027-dc7e-4bc9-8251-987e74e85ca7" />
 
 # Brains
 
@@ -11,6 +10,9 @@ The purpose of this project is to build an expressive, conversational humanoid r
 
 
 ## Design Explanation
+<img width="751" height="652" alt="BrainsRender3" src="https://github.com/user-attachments/assets/4c42e393-1334-47d6-b33e-5ede508a977f" />
+<img width="640" height="659" alt="BrainsRearRender" src="https://github.com/user-attachments/assets/f0f651d9-3ac7-4d2d-9c40-d9c3d7a38ecb" />
+
 
 This project was designed largely to mimic the proportions and style of its movie reference. The design consists of a 3D-printed base structure and a decorative outer layer, also 3D-printed. The base houses all the components like servos and electronics, as well as provides the basic robot shape. The decorative layer is mainly a collection of panels and plates shaped to resemble the movie reference. I also chose to use fiber-optic cables with an LED at the base for a decorative glowing hair.
 
@@ -28,4 +30,4 @@ The electronics are a combination of parts I had lying around and other componen
 
 
 ### AI Disclosure:
-During this project, I used AI to assist in selecting parts and figuring out the wiring between components, as well as writing a good portion of the firmware
+During this project, I used AI to assist in selecting parts and figuring out the wiring between components, as well as to write most of the firmware
